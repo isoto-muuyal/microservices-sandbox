@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+        routes:
+          - id: ms1-route
+            uri: lb://ms1
+            predicates:
+              - Path=/ms1/**
+            filters:
+              - StripPrefix=1
+
+          - id: ms2-route
+            uri: lb://ms2
+            predicates:
+              - Path=/ms2/**
+            filters:
+              - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
